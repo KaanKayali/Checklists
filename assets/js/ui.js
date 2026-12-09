@@ -526,7 +526,7 @@ export class UIController {
     }
     document.documentElement.setAttribute('data-theme', effective);
     
-    const themeBg = effective === 'dark' ? '#1a202c' : '#f8f9fb';
+    const themeBg = effective === 'dark' ? '#1d1d1d' : '#f8f9fb';
     document.documentElement.style.backgroundColor = themeBg;
     document.body.style.backgroundColor = themeBg;
     document.documentElement.style.colorScheme = effective;
@@ -1155,7 +1155,18 @@ export class UIController {
     if (!this.sectionsContainer.dataset.selectionBound) {
       this.sectionsContainer.dataset.selectionBound = 'true';
       document.addEventListener('pointerdown', event => {
-        if (!event.target.closest('.task-item') && !event.target.closest('.detail-toolbar')) this.clearTaskSelection();
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const isToolbarAction = target.closest('.detail-toolbar');
+        const selectedSection = this.sectionsContainer.querySelector('.task-section.section-selected');
+        if (selectedSection && !isToolbarAction &&
+            (target.closest('.task-section') !== selectedSection || target.closest('.task-item'))) {
+          selectedSection.classList.remove('section-selected');
+          if (this.activeSectionId === selectedSection.dataset.sectionId) this.activeSectionId = null;
+        }
+
+        if (!target.closest('.task-item') && !isToolbarAction) this.clearTaskSelection();
       });
     }
   }

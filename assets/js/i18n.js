@@ -7,6 +7,7 @@
 export const translations = {
   en: {
     appName: 'Checklists',
+    appDescription: 'Simple, flexible checklists to organize your day and keep track of what matters.',
     version: 'v1.1.0',
     appTitle: 'Checklists',
     allBoards: 'All Boards',
@@ -146,6 +147,7 @@ export const translations = {
   },
   de: {
     appName: 'Checklists',
+    appDescription: 'Einfache, flexible Checklisten, um deinen Tag zu organisieren und Wichtiges im Blick zu behalten.',
     version: 'v1.1.0',
     appTitle: 'Checklists',
     allBoards: 'Alle Boards',
