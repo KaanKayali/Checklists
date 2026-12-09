@@ -1,4 +1,4 @@
-const CACHE_NAME = 'checklists-v1.1.0-auth-theme';
+const CACHE_NAME = 'checklists-v1.1.10-new-app-icon';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const ASSETS_TO_CACHE = [
   './firebase-config.js',
   './assets/icons/favicon.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/icons/app-icon-1024.png',
   './assets/icons/app-icon-192.png',
   './assets/icons/app-icon-512.png',
   './assets/icons/brand-logo.png',
